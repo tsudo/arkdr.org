@@ -23,14 +23,14 @@
   "homepage": "https://github.com/tsudo/arkdr.org#readme",
   "private": "true",
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.4.10"
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2"
   },
   "pnpm": {
     "overrides": {
       "devalue": "^5.8.1",
       "sharp": "^0.35.3",
-      "svgo": "^4.0.2",
+      "svgo": "-",
       "undici": "^8.12.2"
     }
   }
