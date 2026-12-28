@@ -20,6 +20,7 @@ const currentPath = Astro.url.pathname;
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title} — Arkansas Disaster Relief</title>
   <meta name="description" content={description}>
+  <link rel="canonical" href={new URL(currentPath, Astro.site)}>
   <meta property="og:title" content={`${title} — Arkansas Disaster Relief`}>
   <meta property="og:description" content={description}>
   <meta property="og:type" content="website">

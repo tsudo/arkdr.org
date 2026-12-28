@@ -11,15 +11,15 @@ Website for Arkansas Baptist Disaster Relief providing volunteer information, IM
 ## Local Development
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Preview at `http://localhost:4321`.
 
 ## Deployment
 
-Pushes to `main` trigger the GitHub Actions deploy workflow. The site is served from the `gh-pages` branch with HTTPS enforced.
+Pushes to `main` trigger the GitHub Actions deploy workflow. It builds the site and publishes it to GitHub Pages, with HTTPS enforced.
 
 ## License
 
