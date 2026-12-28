@@ -25,13 +25,5 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.5.2"
-  },
-  "pnpm": {
-    "overrides": {
-      "devalue": "^5.8.1",
-      "sharp": "^0.35.3",
-      "svgo": "-",
-      "undici": "^8.12.2"
-    }
   }
 }
