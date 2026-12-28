@@ -21,7 +21,7 @@ import publicData from '../content/public.json';
 
   <div class="callout">
     <i class="fa-solid fa-circle-info" aria-hidden="true"></i>&nbsp;
-    {publicData.site.disclaimer} Visit the official site at
+    {publicData.site.disclaimer} Visit the official site at{' '}
     <a href={publicData.site.officialSite} target="_blank" rel="noopener">abscdisasterrelief.org</a>.
   </div>
 
@@ -41,7 +41,7 @@ import publicData from '../content/public.json';
   </div>
 
   <!-- Training & Apps -->
-  <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Training & Tools</h2>
+  <h2 class="section-title"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Training & Tools</h2>
 
   <div class="card-grid">
     <Section title="FEMA Courses" icon="fa-certificate">
@@ -60,10 +60,10 @@ import publicData from '../content/public.json';
   </div>
 
   <!-- FEMA & Federal -->
-  <h2 class="section-title"><i class="fa-solid fa-landmark"></i> FEMA & Federal Resources</h2>
+  <h2 class="section-title"><i class="fa-solid fa-landmark" aria-hidden="true"></i> FEMA & Federal Resources</h2>
 
   <div class="fema-text-box">
-    <h3><i class="fa-solid fa-mobile-screen-button"></i> FEMA Text Services</h3>
+    <h3><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> FEMA Text Services</h3>
     <div>Text <span class="text-number">{publicData.femaText.number}</span> (4FEMA)</div>
     <ul>
       {publicData.femaText.commands.map(cmd => (
