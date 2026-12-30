@@ -1,5 +1,6 @@
 ---
 import imtData from '../../../content/imt.json';
+import PageIcons from '../../../components/PageIcons.astro';
 ---
 
 <!DOCTYPE html>
@@ -10,7 +11,7 @@ import imtData from '../../../content/imt.json';
   <title>IMT — Incident Command</title>
   <meta name="description" content="Incident Management Team operational tools, forms, and workspace links.">
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <PageIcons />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
         crossorigin="anonymous" referrerpolicy="no-referrer">
