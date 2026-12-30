@@ -1,0 +1,17 @@
+---
+// The icons, the web manifest and the picture of a shared link. Every page uses this.
+// The drawings are in brand/: icon.svg, and small.svg for 48 pixels and less.
+const card = new URL('/card.png', Astro.site);
+---
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0B1457">
+<meta property="og:image" content={card}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arkansas Disaster Relief, Volunteer Resources. arkdr.org, volunteer-built, not the official site.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content={card}>
