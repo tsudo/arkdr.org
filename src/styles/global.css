@@ -6,7 +6,8 @@
   --yellow:      #FFFF06;
   --yellow-soft: #FFE033;
   --blue:        #0292BC;
-  --blue-hover:  #0278a0;
+  --blue-button: #0278a0;
+  --blue-hover:  #02668a;
   --lavender:    #DAD2D8;
   --gray:        #BFB7B6;
   --white:       #FFFFFF;
@@ -41,6 +42,8 @@ main {
 
 a { color: var(--blue); text-decoration: none; }
 a:hover { color: var(--yellow-soft); }
+
+:focus-visible { outline: 2px solid var(--yellow-soft); outline-offset: 2px; }
 
 /* ── Header ── */
 .site-header {
@@ -404,7 +407,7 @@ a.link-btn:hover .btn-arrow { opacity: 1; }
 }
 
 .hero-actions .btn-primary {
-  background: var(--blue);
+  background: var(--blue-button);
   color: var(--white);
   border: 1px solid var(--blue);
 }
@@ -417,11 +420,11 @@ a.link-btn:hover .btn-arrow { opacity: 1; }
 .hero-actions .btn-secondary {
   background: transparent;
   color: var(--blue);
-  border: 1px solid rgba(2,146,188,0.4);
+  border: 1px solid rgba(2,146,188,0.8);
 }
 
 .hero-actions .btn-secondary:hover {
-  background: rgba(2,146,188,0.1);
+  background: rgba(2,146,188,0.08);
   border-color: var(--blue);
 }
 
