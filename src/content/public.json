@@ -35,8 +35,7 @@
     { "label": "National Hurricane Center", "url": "https://www.nhc.noaa.gov/", "icon": "fa-hurricane", "desc": "nhc.noaa.gov" },
     { "label": "Red Cross Open Shelters", "url": "https://www.redcross.org/get-help/disaster-relief-and-recovery-services/find-an-open-shelter.html", "icon": "fa-house-medical", "desc": "Find active shelters" },
     { "label": "Entergy Storm Center", "url": "https://www.entergynewsroom.com/storm-center/", "icon": "fa-bolt", "desc": "Power outage & restoration" },
-    { "label": "IDrive Arkansas", "url": "https://www.idrivearkansas.com/", "icon": "fa-road", "desc": "AR roads & traffic" },
-    { "label": "AR Associations Directory", "url": "https://www.absc.org/resources/directory-of-arkansas-associations", "icon": "fa-map", "desc": "Map & contacts" }
+    { "label": "IDrive Arkansas", "url": "https://www.idrivearkansas.com/", "icon": "fa-road", "desc": "AR roads & traffic" }
   ],
   "training": [
     { "label": "IS-100.C: Intro to ICS", "url": "https://training.fema.gov/is/courseoverview.aspx?code=IS-100.c", "icon": "fa-certificate", "desc": "Introduction to Incident Command System" },

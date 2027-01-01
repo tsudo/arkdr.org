@@ -1,0 +1,11 @@
+# Security contact for arkdr.org, from SECURITY.md in its repository
+
+Contact: https://keithcrawford.me/connect#contact
+
+Encryption: https://pages.keithcrawford.me/gpg-key
+# GPG Key ID: 0xC4C53435
+
+Preferred-Languages: en
+Canonical: https://arkdr.org/.well-known/security.txt
+Policy: https://github.com/tsudo/arkdr.org/blob/main/SECURITY.md
+Expires: 2027-12-01T00:00:00.000Z
