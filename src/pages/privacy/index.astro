@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import text from '../../content/privacy.js';
+
+// The text is a little Markdown: headings, paragraphs, "- **Name.** words", **bold** and [links](address).
+const SOURCE = '?source=arkdr'; // tells the form which site someone came from
+const escape = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const words = (s: string) => escape(s)
+  .replace(/"([^"]*)"/g, '“$1”').replaceAll("'", '’')
+  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+  .replace(/\[([^\]]+)\]\((https:[^)]+)\)/g, (_, label, url) => `<a href="${url}${SOURCE}">${label}</a>`);
+
+const [, effective, lead, ...blocks] = text.trim().split('\n\n');
+const summary = lead.replaceAll('**', '');
+const body = blocks.map((block) => {
+  if (block.startsWith('## ')) return `<h3>${words(block.slice(3))}</h3>`;
+  if (!block.startsWith('- ')) return `<p>${words(block)}</p>`;
+  const rows = block.split('\n').map((line) => {
+    const [, term, rest] = line.match(/^- \*\*(.+?)\.\*\* (.+)$/)!;
+    return `<div><dt>${words(term)}</dt><dd>${words(rest)}</dd></div>`;
+  });
+  return `<dl>${rows.join('')}</dl>`;
+}).join('\n');
+---
+
+<BaseLayout title="Privacy" description={summary}>
+  <div class="privacy">
+    <h2>Privacy</h2>
+    <p class="effective">{effective}</p>
+    <p class="lead" set:html={words(summary)} />
+    <Fragment set:html={body} />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .privacy { max-width: 46rem; margin: 0 auto; line-height: 1.6; }
+  .privacy h2 { font-size: 1.8rem; line-height: 1.2; color: var(--yellow); }
+  .privacy .effective { font-size: 0.9rem; color: var(--lavender); margin-top: 0.35rem; }
+  .privacy .lead { font-size: 1.25rem; line-height: 1.5; margin: 1.25rem 0; }
+  .privacy h3 { font-size: 1.25rem; color: var(--yellow-soft); margin: 2.25rem 0 0.5rem; }
+  .privacy p + p { margin-top: 1rem; }
+  .privacy a { color: var(--yellow-soft); text-decoration: underline; text-underline-offset: 3px; }
+  .privacy a:hover { color: var(--white); }
+  .privacy dl { margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.25); }
+  .privacy dl div { display: grid; grid-template-columns: 10.5rem 1fr; gap: 0.25rem 1.5rem; padding: 0.85rem 0; border-bottom: 1px solid rgba(255,255,255,0.25); }
+  .privacy dt { font-weight: 600; }
+  @media (max-width: 600px) { .privacy dl div { grid-template-columns: 1fr; } }
+  @media print {
+    body:has(.privacy) { background: #fff; color: #000; }
+    body:has(.privacy) :is(.site-header, .site-footer) { display: none; }
+    .privacy :is(h2, h3, p, a, dt, dd) { color: #000 !important; }
+    .privacy dl, .privacy dl div { border-color: #bbb; }
+    .privacy dl div { break-inside: avoid; }
+    .privacy h3 { break-after: avoid; }
+  }
+</style>
